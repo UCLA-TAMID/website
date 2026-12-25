@@ -40,9 +40,9 @@
 </header>
 
 <!-- ================= HERO ================= -->
-<section class="hero" id="top">
+<section class="hero home-hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">UCLA Chapter &middot; Est. 2014</div>
+    <div class="eyebrow">UCLA Chapter</div>
     <h1>TAMID Group<br>at UCLA</h1>
     <p>Connecting business-minded Bruins to the Israeli economy through pro-bono consulting, investment research, and hands-on experiential learning.</p>
     <div class="ctas">
@@ -57,7 +57,7 @@
 <section class="stats">
   <div class="wrap grid">
     <div class="stat"><b>61</b><span>Active Members</span></div>
-    <div class="stat"><b>57</b><span>TAMID Campuses</span></div>
+    <div class="stat"><b>63</b><span>TAMID Chapters</span></div>
     <div class="stat"><b>9,000+</b><span>Alumni Network</span></div>
   </div>
 </section>
@@ -75,7 +75,11 @@
         <span class="pill">Nonprofit</span><span class="pill">Apolitical</span><span class="pill">Areligious</span>
       </div>
     </div>
-    <div class="photo reveal">[ Chapter photo ]</div>
+    <div class="route-map reveal" id="route-map">
+      <!-- Map: every chapter connects to Tel Aviv (list: chapters.js, code: map.js) -->
+      <div class="map-stage"><svg role="img" aria-label="Map of TAMID chapters across North America"></svg><div class="map-tip"></div></div>
+      <div class="map-caption"><b><span class="map-count">63</span> chapters across North America</b><span><em class="on-desk">Click a bubble to zoom in, hover a campus for its name</em><em class="on-touch">Tap a bubble to zoom in, tap a campus for its name</em> &middot; plus NYU Shanghai</span></div>
+    </div>
   </div>
 </section>
 
@@ -107,8 +111,16 @@
       <h2 class="h-sec">Partners &amp; Placements</h2>
       <div class="rule"></div>
     </div>
+    <!-- To add a company: copy one <div class="logo-box">...</div> line and change the name -->
     <div class="logos reveal">
-      <div class="logo-box">[Logo]</div><div class="logo-box">[Logo]</div><div class="logo-box">[Logo]</div><div class="logo-box">[Logo]</div><div class="logo-box">[Logo]</div>
+      <div class="logo-box">McKinsey</div>
+      <div class="logo-box">BCG</div>
+      <div class="logo-box">EY-Parthenon</div>
+      <div class="logo-box">Accenture</div>
+      <div class="logo-box">DelMorgan &amp; Co.</div>
+      <div class="logo-box">Houlihan Lokey</div>
+      <div class="logo-box">Amazon</div>
+      <div class="logo-box">BMO</div>
     </div>
   </div>
 </section>
@@ -137,6 +149,10 @@
   </div>
 </footer>
 
+<script src="d3.min.js"></script>
+<script src="topojson-client.min.js"></script>
+<script src="chapters.js"></script>
+<script src="map.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

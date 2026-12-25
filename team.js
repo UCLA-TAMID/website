@@ -13,13 +13,18 @@
 const WEBSITE_CSV  = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTi4MSmzRe2ZhSyrU-AZJtMoTkbtG5v4rf92_WtHcwAc0EfuX8RvMoPZ2fO12rEwBaNAVrxwZY5aQU-/pub?gid=2128881857&single=true&output=csv';
 const SETTINGS_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTi4MSmzRe2ZhSyrU-AZJtMoTkbtG5v4rf92_WtHcwAc0EfuX8RvMoPZ2fO12rEwBaNAVrxwZY5aQU-/pub?gid=1148976622&single=true&output=csv';
 
-// Headshots saved with the website (images/team/first-last.jpg).
+// Headshots saved with the website (first-last.jpg, in the folder named in PHOTO_FOLDER).
+const PHOTO_FOLDER = '';   // '' = top level of the GitHub repo; e.g. 'images/team/' if you move them into a folder
 // Anyone who submits the form AFTER this date gets their photo from Google Drive instead.
 const LOCAL_PHOTOS = ['addie-sherman','ava-meyers','ben-arbib','ben-wolff','daniel-mendelson','danielle-boodman',
   'darren-tollman','eden-castel','ella-schenk','emma-shayestehfar','ethan-shakhman','iara-levy','jared-saal',
   'justin-halprin','levi-title','maia-rosenbaum','mattin-aframian','max-rubenstein','miya-zborovsky','omer-rabin',
   'richard-belsky','roman-hawk','ryan-levi','sadie-gryczman','shani-noudel','shayan-naeim','tova-rosenbaum','zack-siegel'];
 const LOCAL_PHOTO_CUTOFF = new Date('2026-11-17T23:59:59');
+
+// Show the general member list (Project Managers, Consultants, New Members)?
+// false = the Team page shows ONLY the executive board. Change to true to bring members back.
+const SHOW_MEMBERS = false;
 
 // Order the member groups appear in
 const MEMBER_GROUPS = [
@@ -104,7 +109,7 @@ function card(p) {
                   row('Hometown', p.hometown) +
                   (p.hobbies ? `<div class="hob"><b>Hobbies:</b> ${esc(p.hobbies)}</div>` : '');
   const s = slug(p.name);
-  const local = LOCAL_PHOTOS.includes(s) ? `images/team/${s}.jpg` : '';
+  const local = LOCAL_PHOTOS.includes(s) ? `${PHOTO_FOLDER}${s}.jpg` : '';
   const id = driveId(p.photo || '');
   // Newer form submissions use the Drive photo; otherwise the saved one
   let src = (id && p.date > LOCAL_PHOTO_CUTOFF) ? `https://drive.google.com/thumbnail?id=${id}&sz=w600` : local;
@@ -163,6 +168,9 @@ async function buildTeam() {
       `<div class="board-group"><h3>${label}</h3><div class="people">${list.map(p => card({ ...p, role: p.title })).join('')}</div></div>`
     ).join('');
 
+    if (!SHOW_MEMBERS) {                                     // board only: remove the Members section
+      const sec = document.getElementById('members'); if (sec) sec.remove();
+    } else {
     // Everyone else, grouped by position, alphabetical by first name
     const rest = people.filter(p => !p.title).sort((a, b) => a.name.localeCompare(b.name));
     const used = new Set();
@@ -176,9 +184,10 @@ async function buildTeam() {
     if (other.length) html += `<div class="board-group"><h3>Members</h3><div class="people small">${
       other.map(p => card({ ...p, role: p.grad ? 'Class of ' + p.grad : '' })).join('')}</div></div>`;
     membersEl.innerHTML = html || '<p class="team-note">Member profiles are coming soon.</p>';
+    }
   } catch (err) {
     boardEl.innerHTML = '<p class="team-note">Our team page is updating. Please check back soon.</p>';
-    membersEl.innerHTML = '';
+    if (membersEl) membersEl.innerHTML = '';
   }
 
   // Phones have no hover, so tapping a photo shows the details

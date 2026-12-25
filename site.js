@@ -49,7 +49,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
   const y = id === 'top' ? 0 : target.getBoundingClientRect().top + window.scrollY -
             (target.classList.contains('hero') ? 0 : NAV_HEIGHT);
   glideTo(Math.max(0, y));
-  history.replaceState(null, '', '#' + id);
+  try { history.replaceState(null, '', '#' + id); } catch (e) { /* some previews block this; harmless */ }
 }));
 
 document.getElementById('yr').textContent = new Date().getFullYear();

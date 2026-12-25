@@ -57,12 +57,19 @@ section{padding:96px 0}
 /* ---------- HERO ---------- */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;color:var(--white);
       background:
-        linear-gradient(180deg,rgba(11,31,63,.55),rgba(11,31,63,.92)),
-        /* Swap this gradient for a real chapter photo later:
-           url('images/hero.jpg') center/cover */
         radial-gradient(1200px 600px at 80% 20%,#1d4a8f 0%,transparent 60%),
         linear-gradient(135deg,#0b1f3f,#14305e);}
-.hero::after{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+
+/* Homepage banner: the full chapter photo sits right under the menu, uncropped,
+   and the title starts below everyone's faces (faces are ~24-47% down the photo) */
+.hero.home-hero{display:block;min-height:0;padding:0;background:#0b1f3f}
+.hero.home-hero::before{content:"";position:absolute;top:76px;left:0;right:0;aspect-ratio:2200/1085;
+      background:
+        linear-gradient(180deg,rgba(11,31,63,.10) 0%,rgba(11,31,63,.18) 48%,rgba(11,31,63,.80) 72%,#0b1f3f 100%),
+        url('chapter.jpg') center/100% 100% no-repeat}
+.hero.home-hero::after{display:none}
+.hero.home-hero .wrap{padding-top:calc(76px + 100vw * 1085 / 2200 * .49 + 14px);padding-bottom:90px}
+.hero::after{content:"";position:absolute;inset:0;opacity:.04;pointer-events:none;
       background-image:linear-gradient(var(--white) 1px,transparent 1px),linear-gradient(90deg,var(--white) 1px,transparent 1px);
       background-size:64px 64px}
 .hero .wrap{position:relative;z-index:1;padding-top:76px}
@@ -82,9 +89,55 @@ section{padding:96px 0}
 /* ---------- ABOUT ---------- */
 .about .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
 .about p{color:var(--muted);margin-bottom:16px;font-size:17px}
-.photo{aspect-ratio:4/3;background:linear-gradient(135deg,var(--soft),#e3e9f3);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--head);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.photo{aspect-ratio:2200/1085;overflow:hidden;background:linear-gradient(135deg,var(--soft),#e3e9f3);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--head);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
 .pillars{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .pill{font-family:var(--head);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);color:var(--navy)}
+
+.photo img{width:100%;height:100%;object-fit:cover}   /* same shape as the photo, so nobody is cropped */
+
+
+/* About section: map of every chapter connecting to Tel Aviv */
+.about .grid{grid-template-columns:1fr;gap:44px}
+.about .grid > .reveal:first-child{max-width:760px}
+.route-map{display:flex;flex-direction:column;gap:16px}
+.map-stage{position:relative;background:var(--soft);border:1px solid var(--line)}
+.map-stage svg{display:block;width:100%;height:auto}
+.route-map .land{fill:#dfe6ef;stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke}
+.route-map .land.us{fill:#c9d5e6}
+.route-map .state-line{fill:none;stroke:#fff;stroke-width:.9;stroke-opacity:.9;vector-effect:non-scaling-stroke}
+.route-map .ch{cursor:pointer;outline:none}
+.route-map .ch .hit{fill:transparent}
+.route-map .ch .dot{fill:#0b1f3f;stroke:#fff;transition:fill .15s}
+.route-map .ch.cluster .dot{fill:#0b1f3f;fill-opacity:.88}
+.route-map .ch.home .dot{fill:#3db5e6;fill-opacity:1}
+.route-map .ch:hover .dot,.route-map .ch.active .dot{fill:#3db5e6;fill-opacity:1}
+.route-map .ch .num{fill:#fff;font-family:var(--head);font-weight:700;pointer-events:none}
+.map-stage{overflow:hidden}
+.map-back{position:absolute;top:14px;left:14px;z-index:3;background:var(--white);color:var(--navy);border:1px solid var(--line);font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,background .2s;box-shadow:0 6px 18px rgba(11,31,63,.08)}
+.map-back.on{opacity:1;pointer-events:auto}
+.map-back:hover{background:var(--navy);color:var(--white)}
+.map-tip{position:absolute;transform:translate(-50%,calc(-100% - 18px));background:var(--navy);color:var(--white);padding:10px 14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:2;box-shadow:0 10px 30px rgba(11,31,63,.18)}
+.map-tip.below{transform:translate(-50%,18px)}
+.map-tip.on{opacity:1}
+.map-tip b{display:block;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.04em}
+.map-tip em{display:block;font-style:normal;font-size:11px;color:#3db5e6;margin-top:3px}
+.map-tip ul{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid rgba(255,255,255,.18);display:grid;gap:4px 22px}
+.map-tip ul.two{grid-template-columns:auto auto}
+.map-tip li{font-size:12.5px;color:rgba(255,255,255,.85)}
+.map-tip i{font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#3db5e6;margin-left:6px}
+.map-caption{text-align:center;display:flex;flex-direction:column;gap:4px}
+.map-caption b{font-family:var(--head);font-weight:800;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+.map-caption span{font-size:13px;color:var(--muted)}
+.map-caption em{font-style:normal}
+.map-caption .on-touch{display:none}
+@media (hover:none){.map-caption .on-desk{display:none}.map-caption .on-touch{display:inline}}
+.map-fallback .map-stage{display:none}
+@media (max-width:520px){
+  .map-back{top:8px;left:8px;padding:6px 9px;font-size:10px;letter-spacing:.06em}
+  .map-tip{white-space:normal;max-width:calc(100vw - 60px)}
+  .map-tip ul.two{grid-template-columns:1fr}
+  .map-tip li{font-size:12px}
+}
 
 /* ---------- PROGRAMS ---------- */
 .programs{background:var(--soft)}
@@ -138,7 +191,12 @@ section{padding:96px 0}
 
 /* ---------- PARTNERS ---------- */
 .logos{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:10px}
-.logo-box{height:90px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:11px;letter-spacing:.2em;color:#a3abba;text-transform:uppercase}
+.logo-box{min-height:84px;padding:14px 12px;border:1px solid var(--line);background:var(--white);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:.04em;color:var(--navy);transition:.25s}
+.logo-box:hover{border-color:var(--accent);transform:translateY(-3px)}
+.logos{display:flex!important;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:10px}
+.logos .logo-box{flex:0 1 calc(25% - 12px)}
+.logo-group{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);text-align:center;margin:34px 0 18px}
+.partners .rule+.logo-group,.partners .center+.logo-group{margin-top:6px}
 
 /* ---------- CONTACT ---------- */
 .contact{background:var(--navy);color:var(--white);text-align:center}
@@ -194,3 +252,5 @@ footer a:hover{color:var(--white)}
   .people.small .person{width:calc(50% - 6px)}
   .person .info{padding:10px 7px}
 }
+/* phones: two company names per row */
+@media (max-width:760px){ .logos .logo-box{flex:0 1 calc(50% - 8px);font-size:14px;min-height:70px} }
