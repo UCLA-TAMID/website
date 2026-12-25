@@ -52,4 +52,23 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
   try { history.replaceState(null, '', '#' + id); } catch (e) { /* some previews block this; harmless */ }
 }));
 
+// Arriving from another page with a #section link (e.g. Partners from the Team page):
+// start at the top, then glide down to that section
+(function () {
+  const id = location.hash.slice(1);
+  const target = id && document.getElementById(id);
+  if (!target || target.classList.contains('hero')) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}   // stops the browser's instant jump
+  window.scrollTo(0, 0);
+  const go = () => {
+    window.scrollTo(0, 0);
+    setTimeout(() => {
+      glideTo(Math.max(0, target.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT));
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }, 300);
+  };
+  document.readyState === 'complete' ? go() : window.addEventListener('load', go);
+})();
+
 document.getElementById('yr').textContent = new Date().getFullYear();
